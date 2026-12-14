@@ -1,0 +1,25 @@
+// Relative centimetres on a frozen pose. Surface breakup crawls upwards in waves.
+float3 p = pos * .01;
+float2 uv = float2(.87*p.x+.58*p.y,.34*p.z);
+float2 uv2 = float2(.93*p.y-.37*p.x,.5*p.z);
+float3 gas = Texture2DSample(atlas,atlasSampler,uv-float2(.03,.57)*clockV).rgb;
+float2 advect = float2(.068*gas.r,.56*clockV);
+float clouds = Texture2DSample(atlas,atlasSampler,uv2*1.72-advect).r;
+float fil = Texture2DSample(atlas,atlasSampler,uv*3.8-advect*1.9).g;
+float fracture = Texture2DSample(atlas,atlasSampler,uv2*6.+uv-advect*.71).r;
+float drift = .52*(clouds-.5)+.47*(gas.r-.5)+.27*(fil-.5)+.13*(fracture-.5);
+float remaining = .5+p.z*.495+drift - lerp(-.36,1.42,t);
+float front = saturate(remaining*2.35);
+float3 tint = lerp(float3(.16,.018,.95),float3(.88,.09,.63),fil);
+float3 edge = float3(.51,.21,1.);
+float3 n = normalize(normalV);
+float lit = .18+.7*saturate(dot(n,normalize(float3(.4,.25,.78))));
+float3 base = albedo.rgb * float3(.44,.55,.88)*lit + float3(.009,.007,.018);
+float fissure = exp(-abs(gas.g+clouds*.51-.75)*58.);
+float3 outer = base + edge*(.023+.18*fissure) + float3(.002,.003,.014);
+float3 coal = float3(.0011,.0003,.0024)+tint*.024*fracture;
+float3 rgb = lerp(coal,outer,smoothstep(.15,.55,remaining));
+rgb += (tint*.65 + edge*.25)*fissure*smoothstep(.11,.33,remaining)*(.32+t*.96);
+rgb += exp(-abs(remaining-.053)*96.)*tint*2.4;
+rgb += exp(-abs(remaining)*168.)*(float3(.59,.31,1.)*3.);
+return float4(rgb,step(0.,remaining));

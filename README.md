@@ -96,5 +96,3 @@
 | Меши, свет, материалы арены | [MVZSanctuary.cpp](Source/MVZ/World/MVZSanctuary.cpp), [описание локации](Tools/World/README.md) |
 | Музыка и звуковые события | [MVZAudio.cpp](Source/MVZ/Audio/MVZAudio.cpp), [описание звука](Tools/Audio/README.md), [тема для прослушивания](Preview/Vigil.mp3) |
 | Русский интерфейс | [VigilWidget.cpp](Source/MVZ/Interface/VigilWidget.cpp) |
-
-В рабочем проекте сохранены исходные каталоги шаблона First Person. Для контрольной используются классы `AAshGame` и `AAshMage`, ресурсы в `Content/MVZ` и перечисленные выше графы. Герой и зомби импортированы из предоставленных с заданием FBX. Обе японские реплики и звуки раскрытия территории взяты из первых 13 секунд [ролика Maax Amv](https://www.youtube.com/watch?v=bTyVkmx6IJU). Шрифт Linux Libertine G распространяется с [лицензией](Content/MVZ/Fonts/OFL.txt).
